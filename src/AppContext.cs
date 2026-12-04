@@ -85,7 +85,7 @@ namespace ShakeCursor
             menu.Items.Add("退出", null, delegate { Shutdown(); });
             pauseMenu.Click += delegate { TogglePause(); };
 
-            var icon = new NotifyIcon { Icon = Program.LoadIcon(), ContextMenuStrip = menu, Text = "CursorLens · 光标透镜", Visible = true };
+            var icon = new NotifyIcon { Icon = Program.LoadIcon(), ContextMenuStrip = menu, Text = "BigCursor · 光标放大器", Visible = true };
             icon.DoubleClick += delegate { form.Reveal(); };
             return icon;
         }
@@ -232,7 +232,7 @@ namespace ShakeCursor
 
             form.UpdateStatus(status, paused);
             pauseMenu.Text = paused ? "恢复效果" : "暂停效果";
-            if (tray != null) tray.Text = paused ? "CursorLens · 已暂停" : active ? "CursorLens · 已启用" : "CursorLens · 等待目标软件";
+            if (tray != null) tray.Text = paused ? "BigCursor · 已暂停" : active ? "BigCursor · 已启用" : "BigCursor · 等待目标软件";
         }
 
         private void TogglePause()

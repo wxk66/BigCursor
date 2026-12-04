@@ -1,22 +1,22 @@
 [简体中文](README.md) · English
 
-# CursorLens · Cursor Lens
+# BigCursor · Cursor Enlarger
 
 Shake the mouse quickly left–right or up–down and the Windows cursor temporarily grows, making it easy to find on large or multi-monitor desktops. It shrinks back automatically once you stop. It can also enable itself only while one or more chosen applications are running.
 
 ## Getting started
 
-Build it with the command below, then double-click `dist/ShakeCursor.exe`. No installer, no administrator rights. The executable keeps its legacy filename so existing startup entries and settings still work; the visible window and tray titles are branded as CursorLens.
+Build it with the command below, then double-click `dist/ShakeCursor.exe`. No installer, no administrator rights. The executable keeps its legacy filename so existing startup entries and settings still work; the visible window and tray titles are branded as BigCursor.
 
 1. Click **Preview enlargement** first to check the effect, then shake the mouse back and forth quickly.
 2. Under **When active**, choose **Follow selected apps**. Add targets with **Choose EXE…**, **Add from running apps…**, or **Add manually…**.
-3. The effect turns on when any target is running and turns off when all of them exit, usually within about one second. Apps already running when CursorLens starts are detected too.
-4. To exit the program once every target has closed, tick **Exit when all targets close**. CursorLens first waits for at least one target to run, then exits when all of them quit. Off by default.
+3. The effect turns on when any target is running and turns off when all of them exit, usually within about one second. Apps already running when BigCursor starts are detected too.
+4. To exit the program once every target has closed, tick **Exit when all targets close**. BigCursor first waits for at least one target to run, then exits when all of them quit. Off by default.
 5. To keep following targets after a reboot, tick **Run at Windows sign-in**. Off by default. After moving the EXE, untick and tick it again to refresh the stored path.
 
 Settings save automatically. Closing the window minimizes to the notification area; double-click the tray icon to reopen it, or right-click to pause, resume, or exit. The tray **Exit** item and the window's **Exit program** button shut it down completely.
 
-**Background behavior in follow mode**: by default CursorLens stays in the tray after all targets close so it can detect the next launch. With **Exit when all targets close** enabled, it exits only after it has seen at least one target and then observed all targets gone; you will need to start it again to resume monitoring.
+**Background behavior in follow mode**: by default BigCursor stays in the tray after all targets close so it can detect the next launch. With **Exit when all targets close** enabled, it exits only after it has seen at least one target and then observed all targets gone; you will need to start it again to resume monitoring.
 
 ## Settings
 
@@ -38,7 +38,7 @@ Targets match by **EXE process name**, case-insensitively, in the current Window
 
 - The *system* cursor is enlarged, keeping its position and click hotspot. Cursor sizes are restored when the hold expires, the effect is disabled, or the program exits.
 - On lock, user switch, suspend, display/DPI change, or when another program changes the cursor scheme, enlargement ends immediately and the mouse hook is removed; it re-arms when you return. This avoids slowing input on the secure desktop and avoids leaving a stuck enlarged cursor.
-- For sharper results, CursorLens prefers high-resolution images from the current cursor scheme and scales them down; built-in cursors let Windows pick a larger resource size. Custom cursors that only contain small bitmaps are limited by their source artwork.
+- For sharper results, BigCursor prefers high-resolution images from the current cursor scheme and scales them down; built-in cursors let Windows pick a larger resource size. Custom cursors that only contain small bitmaps are limited by their source artwork.
 - Enlarged images are cached for about one minute, so repeated triggers only copy a bitmap instead of re-parsing cursor files. The cache is discarded when the scale, display settings, or cursor scheme changes.
 - On first enlargement the program starts a recovery guard process from the same EXE. You may see two processes in Task Manager; the guard exits with the main process.
 - If the main process is force-killed, the guard restores the cursor. If both processes are killed together, recovery cannot run: start the program again and use the tray's **Restore system cursor** item, or run `ShakeCursor.exe --restore-cursors`.
@@ -52,13 +52,13 @@ Targets match by **EXE process name**, case-insensitively, in the current Window
 - Follow mode checks once per second whether a target is running, measured at roughly 7–9 ms/s — the cost of one process snapshot per second, in exchange for enabling/disabling within one second.
 - The hook callback only records coordinates and a timestamp; replacing system cursors is posted to a message queue so mouse input is never blocked.
 - In follow mode with no target running, the hook is not installed at all; with no targets configured, even the scan timer is off.
-- Resident memory is dominated by the .NET Framework WinForms baseline (≈51 MB working set measured). CursorLens itself adds only a ring buffer (≈2 KB) and a dozen or so cursor template handles.
+- Resident memory is dominated by the .NET Framework WinForms baseline (≈51 MB working set measured). BigCursor itself adds only a ring buffer (≈2 KB) and a dozen or so cursor template handles.
 
 ## Settings file and uninstall
 
 Settings live in `%LOCALAPPDATA%\ShakeCursor\settings.xml`, error logs in `error.log` beside it. Logs are cleared on the next write after exceeding 1 MiB; mouse movement is never logged. The folder keeps its legacy name so upgrades do not lose existing settings.
 
-To uninstall, untick **Run at Windows sign-in**, exit the program, and delete the EXE. To remove personal settings as well, delete the `ShakeCursor` folder mentioned above. CursorLens makes no network requests, does not listen to the keyboard, and never launches, terminates, or injects into target software.
+To uninstall, untick **Run at Windows sign-in**, exit the program, and delete the EXE. To remove personal settings as well, delete the `ShakeCursor` folder mentioned above. BigCursor makes no network requests, does not listen to the keyboard, and never launches, terminates, or injects into target software.
 
 ## Building from source
 

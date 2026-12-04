@@ -8,7 +8,7 @@ namespace ShakeCursor
 {
     internal sealed class SettingsForm : Form
     {
-        internal const string WindowTitle = "CursorLens · 光标透镜";
+        internal const string WindowTitle = "BigCursor · 光标放大器";
         internal event Action<Settings> SettingsChanged;
         internal event Action PreviewRequested;
         internal event Action PauseRequested;
@@ -40,7 +40,7 @@ namespace ShakeCursor
             var root = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(26, 16, 26, 12), ColumnCount = 1 };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             scroll.Controls.Add(root); Controls.Add(scroll);
-            root.Controls.Add(new Label { Text = "CursorLens，晃一下就找到。", Font = new Font(Font.FontFamily, 22, FontStyle.Bold), AutoSize = true, Margin = new Padding(0, 0, 0, 8) });
+            root.Controls.Add(new Label { Text = "晃一下，光标变大。", Font = new Font(Font.FontFamily, 22, FontStyle.Bold), AutoSize = true, Margin = new Padding(0, 0, 0, 8) });
             root.Controls.Add(new Label { Text = "快速左右或上下晃动鼠标，光标会暂时变大；停止移动后自动恢复。", AutoSize = true, ForeColor = Color.DimGray, Margin = new Padding(0, 0, 0, 12) });
             root.Controls.Add(status); status.Height = 28;
 
