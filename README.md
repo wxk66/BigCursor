@@ -6,7 +6,7 @@
 
 ## 直接使用
 
-先按下方命令构建，然后双击 `dist/ShakeCursor.exe`。无需安装，无需管理员权限。EXE 文件名保留旧称以兼容已有启动项和设置目录，界面标题已统一为 BigCursor。
+先按下方命令构建，然后双击 `dist/BigCursor.exe`。无需安装，无需管理员权限。设置目录沿用旧称以免丢失已有配置，程序标题与 EXE 名称均为 BigCursor。
 
 1. 先点击“试一下放大”，确认效果；然后快速来回晃动鼠标。
 2. 在“何时启用”中选择“跟随指定软件”。通过“选择 EXE…”、“从运行软件添加…”或“手动添加…”添加目标。
@@ -41,7 +41,7 @@
 - 为提高放大后的清晰度，优先使用当前方案文件中的高分辨率光标图像，再缩到需要的大小；内置光标优先由 Windows 重新选取资源尺寸。如果自定义光标仅包含小尺寸位图，清晰度仍受原始素材限制。
 - 放大图会按当前方案缓存约 1 分钟，重复触发只做一次位图复制，不必每次重新解析光标文件。倍率、显示设置或光标方案变化时缓存自动作废。
 - 主程序首次放大时会启动同一个 EXE 的恢复保护进程。在任务管理器里可能看到两个进程；保护进程在主程序退出后自动结束。
-- 若主程序被单独强制结束，保护进程负责恢复光标。若同时结束两个进程，保护无法生效，可重新运行程序并用托盘菜单“恢复系统光标”。也可运行 `ShakeCursor.exe --restore-cursors`。
+- 若主程序被单独强制结束，保护进程负责恢复光标。若同时结束两个进程，保护无法生效，可重新运行程序并用托盘菜单“恢复系统光标”。也可运行 `BigCursor.exe --restore-cursors`。
 - 支持系统箭头、文本选择、链接、调整尺寸等常用光标。**应用自己绘制的光标、部分游戏光标和独占全屏环境不保证生效**。动画光标的动画效果不保证在放大期间保留。
 - 恢复操作重新加载 Windows 已保存的光标方案；若另一个工具同时修改系统光标，可能互相覆盖。建议避免同时启用两个修改系统光标的工具。
 - 本机 Windows 11 已通过集成测试；其他系统版本和特殊自定义光标方案未实机验证。运行需要 .NET Framework 4.x，不依赖 .NET SDK。
@@ -71,11 +71,11 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 实机集成测试会短暂移动并放大鼠标，结束后恢复光标与原位置。请在没有其他光标助手运行时执行：
 
 ```powershell
-$taskExe = Join-Path $PWD 'dist\ShakeCursor.exe'
+$taskExe = Join-Path $PWD 'dist\BigCursor.exe'
 $taskReport = Join-Path $PWD 'dist\integration-results.txt'
 $taskProcess = Start-Process -FilePath $taskExe -ArgumentList @('--integration-test', "`"$taskReport`"") -WindowStyle Hidden -Wait -PassThru
 Get-Content -LiteralPath $taskReport -Encoding UTF8
 $taskProcess.ExitCode
 ```
 
-构建产物为 `dist/ShakeCursor.exe`，图标已嵌入 EXE，旁边的 `.ico` 不需要一同分发。`dist/` 属于构建产物，不纳入版本库。
+构建产物为 `dist/BigCursor.exe`，图标已嵌入 EXE，旁边的 `.ico` 不需要一同分发。`dist/` 属于构建产物，不纳入版本库。

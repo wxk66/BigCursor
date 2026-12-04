@@ -112,6 +112,12 @@ namespace ShakeCursor
                 catch (Exception ex) { loading = true; startup.Checked = StartupSetting.Enabled; loading = false; ShowError(ex); }
             };
         }
+        // 不把自己列成跟随目标，避免改名后把新 EXE 误加进去形成自触发。
+        internal static bool IsSelf(string name)
+        {
+            string self = System.IO.Path.GetFileNameWithoutExtension(Application.ExecutablePath);
+            return name.Equals(self, StringComparison.OrdinalIgnoreCase) || name.Equals("ShakeCursor", StringComparison.OrdinalIgnoreCase);
+        }
         private static Button MakeButton(string text)
         {
             return new Button { Text = text, AutoSize = true, MinimumSize = new Size(106, 34), FlatStyle = FlatStyle.Flat, BackColor = Color.White, Margin = new Padding(0, 3, 8, 3), Padding = new Padding(6, 2, 6, 2) };
@@ -142,7 +148,7 @@ namespace ShakeCursor
             foreach (string raw in names)
             {
                 string name = AppMonitor.NormalizeName(raw);
-                if (name.Length == 0 || name.Equals("ShakeCursor", StringComparison.OrdinalIgnoreCase)) continue;
+                if (name.Length == 0 || IsSelf(name)) continue;
                 if (!targets.Items.Cast<string>().Any(n => String.Equals(AppMonitor.NormalizeName(n), name, StringComparison.OrdinalIgnoreCase))) { targets.Items.Add(name + ".exe"); added = true; }
             }
             if (added) Apply();
@@ -175,7 +181,7 @@ namespace ShakeCursor
             Text = "选择正在运行的软件"; Font = new Font("Microsoft YaHei UI", 10); ClientSize = new Size(420, 440); StartPosition = FormStartPosition.CenterParent; AutoScaleMode = AutoScaleMode.Dpi;
             var search = new TextBox { Dock = DockStyle.Top }; var add = new Button { Text = "添加选中软件", Dock = DockStyle.Bottom, Height = 40, DialogResult = DialogResult.OK };
             Controls.Add(list); Controls.Add(search); Controls.Add(add); AcceptButton = add;
-            var names = AppMonitor.ListRunning().Where(n => !n.Equals("ShakeCursor", StringComparison.OrdinalIgnoreCase)).Select(n => n + ".exe").ToArray();
+            var names = AppMonitor.ListRunning().Where(n => !SettingsForm.IsSelf(n)).Select(n => n + ".exe").ToArray();
             list.Items.AddRange(names);
             search.TextChanged += delegate { list.Items.Clear(); list.Items.AddRange(names.Where(n => n.IndexOf(search.Text, StringComparison.OrdinalIgnoreCase) >= 0).ToArray()); };
         }

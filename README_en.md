@@ -6,7 +6,7 @@ Shake the mouse quickly left–right or up–down and the Windows cursor tempora
 
 ## Getting started
 
-Build it with the command below, then double-click `dist/ShakeCursor.exe`. No installer, no administrator rights. The executable keeps its legacy filename so existing startup entries and settings still work; the visible window and tray titles are branded as BigCursor.
+Build it with the command below, then double-click `dist/BigCursor.exe`. No installer, no administrator rights. The settings folder keeps its legacy name so existing configuration is preserved; both the executable and the visible titles use BigCursor.
 
 1. Click **Preview enlargement** first to check the effect, then shake the mouse back and forth quickly.
 2. Under **When active**, choose **Follow selected apps**. Add targets with **Choose EXE…**, **Add from running apps…**, or **Add manually…**.
@@ -41,7 +41,7 @@ Targets match by **EXE process name**, case-insensitively, in the current Window
 - For sharper results, BigCursor prefers high-resolution images from the current cursor scheme and scales them down; built-in cursors let Windows pick a larger resource size. Custom cursors that only contain small bitmaps are limited by their source artwork.
 - Enlarged images are cached for about one minute, so repeated triggers only copy a bitmap instead of re-parsing cursor files. The cache is discarded when the scale, display settings, or cursor scheme changes.
 - On first enlargement the program starts a recovery guard process from the same EXE. You may see two processes in Task Manager; the guard exits with the main process.
-- If the main process is force-killed, the guard restores the cursor. If both processes are killed together, recovery cannot run: start the program again and use the tray's **Restore system cursor** item, or run `ShakeCursor.exe --restore-cursors`.
+- If the main process is force-killed, the guard restores the cursor. If both processes are killed together, recovery cannot run: start the program again and use the tray's **Restore system cursor** item, or run `BigCursor.exe --restore-cursors`.
 - Standard arrows, text-selection, link, resize and similar cursors are supported. **Cursors drawn by applications themselves, some game cursors, and exclusive fullscreen environments are not guaranteed to work.** Animation frames are not guaranteed to be preserved while enlarged.
 - Restoration reloads the cursor scheme saved by Windows. Another tool changing system cursors at the same time may conflict; avoid running two cursor-modifying tools together.
 - Integration tests pass on Windows 11; other Windows versions and unusual custom cursor schemes have not been verified on real hardware. Requires .NET Framework 4.x, no .NET SDK.
@@ -71,11 +71,11 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 The real-desktop integration test briefly moves and enlarges the mouse, then restores the cursor and the original pointer position. Run it while no other cursor helper is active:
 
 ```powershell
-$taskExe = Join-Path $PWD 'dist\ShakeCursor.exe'
+$taskExe = Join-Path $PWD 'dist\BigCursor.exe'
 $taskReport = Join-Path $PWD 'dist\integration-results.txt'
 $taskProcess = Start-Process -FilePath $taskExe -ArgumentList @('--integration-test', "`"$taskReport`"") -WindowStyle Hidden -Wait -PassThru
 Get-Content -LiteralPath $taskReport -Encoding UTF8
 $taskProcess.ExitCode
 ```
 
-The build produces `dist/ShakeCursor.exe` with the icon embedded; the adjacent `.ico` does not need to be distributed. `dist/` contains build artifacts and is not tracked in Git.
+The build produces `dist/BigCursor.exe` with the icon embedded; the adjacent `.ico` does not need to be distributed. `dist/` contains build artifacts and is not tracked in Git.

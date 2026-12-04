@@ -7,8 +7,8 @@ if (-not (Test-Path -LiteralPath $taskCompiler)) { throw '未找到 .NET Framewo
 $taskOutput = Join-Path $taskRoot 'dist'
 New-Item -ItemType Directory -Path $taskOutput -Force | Out-Null
 $taskSources = @(Get-ChildItem -LiteralPath (Join-Path $taskRoot 'src') -Filter '*.cs' -File | ForEach-Object FullName)
-$taskExe = Join-Path $taskOutput 'ShakeCursor.exe'
-$taskIcon = Join-Path $taskOutput 'ShakeCursor.ico'
+$taskExe = Join-Path $taskOutput 'BigCursor.exe'
+$taskIcon = Join-Path $taskOutput 'BigCursor.ico'
 & (Join-Path $taskRoot 'tools\New-AppIcon.ps1') -OutputPath $taskIcon
 & $taskCompiler /nologo /target:winexe /platform:anycpu /optimize+ /warn:4 /utf8output "/out:$taskExe" "/win32manifest:$taskRoot\app.manifest" "/win32icon:$taskIcon" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Xml.dll $taskSources
 if ($LASTEXITCODE -ne 0) { throw '编译失败。' }

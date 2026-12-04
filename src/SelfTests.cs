@@ -38,7 +38,8 @@ namespace ShakeCursor
                 Check(AppMonitor.ShouldExitWhenTargetsClose(true, true, true, targets, new string[0]), "全部目标退出后允许退出助手");
                 Check(!AppMonitor.ShouldExitWhenTargetsClose(true, true, true, new string[0], new string[0]), "目标列表为空时不自动退出");
                 Check(AppMonitor.FindRunning(new string[0]).Count == 0, "目标列表为空时不枚举进程");
-                Check(AppMonitor.FindRunning(new[] { "shakeCURSOR" }).Count == 1, "当前的 EXE 进程能被跟随扫描命中（忽略大小写）");
+                string selfName = Path.GetFileNameWithoutExtension(Application.ExecutablePath);
+                Check(AppMonitor.FindRunning(new[] { selfName.ToUpperInvariant() }).Count == 1, "当前的 EXE 进程能被跟随扫描命中（忽略大小写）");
                 var settings = new Settings { Scale = Double.NaN, HoldMilliseconds = 99, Sensitivity = 9, Targets = new List<string> { "paint.exe", "PAINT", "" } };
                 settings.Normalize();
                 Check(settings.Scale == 2.5 && settings.HoldMilliseconds == 500 && settings.Sensitivity == 2 && settings.Targets.Count == 1, "设置校验与目标去重");
